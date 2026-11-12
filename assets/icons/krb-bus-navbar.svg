@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" fill="none">
+  <defs>
+
+    <!-- ── BODY: deep red with realistic light-catch on upper-left ── -->
+    <linearGradient id="gBodyFront" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%"   stop-color="#D42020"/>
+      <stop offset="18%"  stop-color="#C01818"/>
+      <stop offset="55%"  stop-color="#B01212"/>
+      <stop offset="100%" stop-color="#880C0C"/>
+    </linearGradient>
+
+    <!-- Side panel: darker, receding in perspective -->
+    <linearGradient id="gBodySide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#8A0E0E"/>
+      <stop offset="100%" stop-color="#5A0808"/>
+    </linearGradient>
+
+    <!-- Roof: near-black with slight warm highlight -->
+    <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#2C2C2C"/>
+      <stop offset="100%" stop-color="#111111"/>
+    </linearGradient>
+
+    <!-- Windshield: dark tinted glass, realistic blue-grey -->
+    <linearGradient id="gGlass" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%"   stop-color="#4A6880" stop-opacity="0.92"/>
+      <stop offset="35%"  stop-color="#2E4A60" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1A2E3C" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- Glass glare: diagonal highlight top-left -->
+    <linearGradient id="gGlare" x1="0" y1="0" x2="0.6" y2="0.8">
+      <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="60%"  stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Side window glass -->
+    <linearGradient id="gSideGlass" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%"   stop-color="#3A5570" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1A2E40" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Headlight: warm white-yellow lens -->
+    <radialGradient id="gHL" cx="38%" cy="32%" r="65%">
+      <stop offset="0%"   stop-color="#FFFEF0"/>
+      <stop offset="30%"  stop-color="#FFE87A"/>
+      <stop offset="70%"  stop-color="#E8B800"/>
+      <stop offset="100%" stop-color="#9A7000"/>
+    </radialGradient>
+
+    <!-- DRL: crisp white strip -->
+    <linearGradient id="gDRL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="25%"  stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="75%"  stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Tyre: near-black rubber -->
+    <radialGradient id="gTyre" cx="42%" cy="38%" r="58%">
+      <stop offset="0%"   stop-color="#3C3C3C"/>
+      <stop offset="60%"  stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+
+    <!-- Rim: brushed alloy -->
+    <radialGradient id="gRim" cx="45%" cy="40%" r="55%">
+      <stop offset="0%"   stop-color="#D8D8D8"/>
+      <stop offset="50%"  stop-color="#A0A0A0"/>
+      <stop offset="100%" stop-color="#686868"/>
+    </radialGradient>
+
+    <!-- Bumper: dark charcoal -->
+    <linearGradient id="gBumper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#2A2A2A"/>
+      <stop offset="50%"  stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#0E0E0E"/>
+    </linearGradient>
+
+    <!-- Chrome strip -->
+    <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#E4E4E4"/>
+      <stop offset="40%"  stop-color="#B8B8B8"/>
+      <stop offset="100%" stop-color="#D0D0D0"/>
+    </linearGradient>
+
+    <!-- Ground shadow -->
+    <radialGradient id="gShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#000000" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle drop shadow on body -->
+    <filter id="fDrop" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+
+    <!-- Headlight housing glow -->
+    <filter id="fHLGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- ══════════════════════════════════════════
+       GROUND SHADOW
+  ══════════════════════════════════════════ -->
+  <ellipse cx="100" cy="126" rx="88" ry="5" fill="url(#gShadow)"/>
+
+  <!-- ══════════════════════════════════════════
+       SIDE PANEL — 3/4 perspective (right side)
+       Trapezoid receding to the right
+  ══════════════════════════════════════════ -->
+  <path d="M148,18 L192,22 L192,108 L148,108 Z"
+        fill="url(#gBodySide)" filter="url(#fDrop)"/>
+
+  <!-- Side panel highlight edge (where front meets side) -->
+  <line x1="148" y1="18" x2="148" y2="108" stroke="#CC1818" stroke-width="1.2"/>
+
+  <!-- Side windows (3 windows receding in perspective) -->
+  <rect x="151" y="28" width="14" height="18" rx="1" fill="url(#gSideGlass)"/>
+  <rect x="151" y="28" width="5"  height="8"  rx="0.5" fill="white" opacity="0.1"/>
+
+  <rect x="167" y="29" width="12" height="17" rx="1" fill="url(#gSideGlass)"/>
+  <rect x="167" y="29" width="4"  height="7"  rx="0.5" fill="white" opacity="0.08"/>
+
+  <rect x="181" y="30" width="9"  height="16" rx="1" fill="url(#gSideGlass)"/>
+
+  <!-- Side window chrome frames -->
+  <rect x="151" y="28" width="14" height="18" rx="1" fill="none" stroke="#555" stroke-width="0.6"/>
+  <rect x="167" y="29" width="12" height="17" rx="1" fill="none" stroke="#555" stroke-width="0.6"/>
+  <rect x="181" y="30" width="9"  height="16" rx="1" fill="none" stroke="#555" stroke-width="0.5"/>
+
+  <!-- Side chrome waist stripe -->
+  <path d="M148,72 L192,74 L192,76 L148,74 Z" fill="url(#gChrome)" opacity="0.8"/>
+
+  <!-- Side lower body (darker) -->
+  <path d="M148,74 L192,76 L192,108 L148,108 Z" fill="#4A0808"/>
+
+  <!-- ══════════════════════════════════════════
+       MAIN FRONT BODY
+  ══════════════════════════════════════════ -->
+  <rect x="12" y="18" width="136" height="90" rx="3" fill="url(#gBodyFront)" filter="url(#fDrop)"/>
+
+  <!-- Body highlight: subtle vertical light catch on upper-left -->
+  <path d="M14,20 Q20,18 26,20 L26,108 Q20,108 14,108 Z"
+        fill="white" opacity="0.04"/>
+
+  <!-- ══════════════════════════════════════════
+       ROOF
+  ══════════════════════════════════════════ -->
+  <path d="M12,14 L148,14 L192,18 L192,22 L148,18 L12,18 Z"
+        fill="url(#gRoof)"/>
+  <!-- Roof highlight strip -->
+  <path d="M16,14.5 L140,14.5 L140,15.5 L16,15.5 Z" fill="white" opacity="0.1" rx="0.5"/>
+
+  <!-- Roof AC unit -->
+  <rect x="50" y="10" width="60" height="6" rx="2" fill="#1E1E1E"/>
+  <rect x="53" y="11" width="54" height="1.5" rx="0.5" fill="#333"/>
+  <!-- AC vents -->
+  <line x1="58" y1="11" x2="58" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+  <line x1="66" y1="11" x2="66" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+  <line x1="74" y1="11" x2="74" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+  <line x1="82" y1="11" x2="82" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+  <line x1="90" y1="11" x2="90" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+  <line x1="98" y1="11" x2="98" y2="16" stroke="#2A2A2A" stroke-width="1"/>
+
+  <!-- ══════════════════════════════════════════
+       DESTINATION BOARD
+  ══════════════════════════════════════════ -->
+  <rect x="18" y="19" width="128" height="14" rx="1.5" fill="#0A0A0A"/>
+  <rect x="19" y="20" width="126" height="12" rx="1" fill="#0D0D0D"/>
+  <!-- LED amber glow behind text -->
+  <rect x="20" y="20.5" width="124" height="11" rx="0.8" fill="#1A0800" opacity="0.8"/>
+  <!-- Route text -->
+  <text x="82" y="29"
+        font-family="'Arial Narrow','Helvetica Neue Condensed','Arial',sans-serif"
+        font-size="7" font-weight="700" fill="#FF5500"
+        text-anchor="middle" letter-spacing="1.8">KARACHI EXPRESS</text>
+  <!-- LED indicator dots -->
+  <circle cx="23"  cy="26" r="1.2" fill="#FF3300" opacity="0.8"/>
+  <circle cx="141" cy="26" r="1.2" fill="#FF3300" opacity="0.8"/>
+
+  <!-- ══════════════════════════════════════════
+       WINDSHIELD
+  ══════════════════════════════════════════ -->
+  <!-- Outer black rubber seal -->
+  <rect x="18" y="35" width="128" height="38" rx="2.5" fill="#111111"/>
+  <!-- Glass -->
+  <rect x="20" y="37" width="124" height="34" rx="1.5" fill="url(#gGlass)"/>
+  <!-- Glare overlay -->
+  <path d="M21,38 L60,38 L21,62 Z" fill="url(#gGlare)"/>
+  <!-- Subtle reflection line -->
+  <line x1="21" y1="38" x2="143" y2="38" stroke="white" stroke-width="0.4" opacity="0.15"/>
+  <!-- Centre A-pillar divider -->
+  <rect x="81" y="37" width="2.5" height="34" fill="#111" opacity="0.7"/>
+  <!-- Wiper blades -->
+  <path d="M28,69 Q54,42 80,40" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <path d="M136,69 Q110,42 84,40" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+
+  <!-- ══════════════════════════════════════════
+       CHROME WAIST STRIPE (front)
+  ══════════════════════════════════════════ -->
+  <rect x="12" y="75" width="136" height="2.5" fill="url(#gChrome)" rx="0.5"/>
+
+  <!-- ══════════════════════════════════════════
+       LOWER BODY (darker red below waist)
+  ══════════════════════════════════════════ -->
+  <rect x="12" y="77.5" width="136" height="30.5" rx="0" fill="#8A0C0C"/>
+
+  <!-- ══════════════════════════════════════════
+       FRONT GRILLE
+  ══════════════════════════════════════════ -->
+  <rect x="30" y="79" width="100" height="14" rx="2" fill="#111111"/>
+  <!-- Grille inner -->
+  <rect x="31" y="80" width="98" height="12" rx="1.5" fill="#0A0A0A"/>
+  <!-- Horizontal mesh bars -->
+  <line x1="33" y1="82"   x2="127" y2="82"   stroke="#222" stroke-width="0.9"/>
+  <line x1="33" y1="84.5" x2="127" y2="84.5" stroke="#222" stroke-width="0.9"/>
+  <line x1="33" y1="87"   x2="127" y2="87"   stroke="#222" stroke-width="0.9"/>
+  <line x1="33" y1="89.5" x2="127" y2="89.5" stroke="#222" stroke-width="0.9"/>
+  <!-- Vertical dividers -->
+  <line x1="50"  y1="79" x2="50"  y2="93" stroke="#1E1E1E" stroke-width="0.8"/>
+  <line x1="70"  y1="79" x2="70"  y2="93" stroke="#1E1E1E" stroke-width="0.8"/>
+  <line x1="80"  y1="79" x2="80"  y2="93" stroke="#282828" stroke-width="1.2"/>
+  <line x1="90"  y1="79" x2="90"  y2="93" stroke="#1E1E1E" stroke-width="0.8"/>
+  <line x1="110" y1="79" x2="110" y2="93" stroke="#1E1E1E" stroke-width="0.8"/>
+  <!-- Centre badge -->
+  <rect x="72" y="81" width="16" height="10" rx="1.5" fill="#CC1111"/>
+  <text x="80" y="88.5"
+        font-family="Arial" font-size="5" font-weight="900"
+        fill="white" text-anchor="middle" letter-spacing="0.5">KRB</text>
+
+  <!-- ══════════════════════════════════════════
+       BUMPER
+  ══════════════════════════════════════════ -->
+  <rect x="14" y="93" width="134" height="9" rx="2.5" fill="url(#gBumper)"/>
+  <!-- Chrome bumper strip -->
+  <rect x="16" y="94.5" width="130" height="1.8" rx="0.9" fill="url(#gChrome)" opacity="0.65"/>
+  <!-- Bumper lower edge highlight -->
+  <rect x="16" y="100" width="130" height="0.8" rx="0.4" fill="white" opacity="0.08"/>
+  <!-- Fog lights in bumper -->
+  <rect x="22" y="95.5" width="14" height="5" rx="1.5" fill="#FFFDE0" opacity="0.9"/>
+  <rect x="23" y="96"   width="12" height="4" rx="1"   fill="#FFE87A" opacity="0.7"/>
+  <rect x="124" y="95.5" width="14" height="5" rx="1.5" fill="#FFFDE0" opacity="0.9"/>
+  <rect x="125" y="96"   width="12" height="4" rx="1"   fill="#FFE87A" opacity="0.7"/>
+
+  <!-- ══════════════════════════════════════════
+       LEFT HEADLIGHT ASSEMBLY
+  ══════════════════════════════════════════ -->
+  <!-- Housing -->
+  <rect x="13" y="35" width="18" height="16" rx="2.5" fill="#141414"/>
+  <!-- Lens -->
+  <rect x="14" y="36" width="16" height="14" rx="2" fill="url(#gHL)" filter="url(#fHLGlow)"/>
+  <!-- Inner chrome ring -->
+  <ellipse cx="22" cy="43" rx="5" ry="4.5" fill="none" stroke="#B89000" stroke-width="0.8" opacity="0.7"/>
+  <!-- Projector bowl -->
+  <ellipse cx="22" cy="43" rx="3" ry="2.8" fill="#CC9900" opacity="0.5"/>
+  <!-- DRL strip above headlight -->
+  <rect x="13" y="33" width="18" height="2.5" rx="1.2" fill="url(#gDRL)"/>
+  <!-- Turn signal below headlight -->
+  <rect x="13" y="51.5" width="18" height="5" rx="1.5" fill="#1A1A1A"/>
+  <rect x="14" y="52"   width="16" height="4" rx="1"   fill="#FF8800" opacity="0.92"/>
+  <!-- Turn signal inner glow -->
+  <rect x="15" y="52.5" width="14" height="3" rx="0.8" fill="#FFAA00" opacity="0.6"/>
+
+  <!-- ══════════════════════════════════════════
+       RIGHT HEADLIGHT ASSEMBLY
+  ══════════════════════════════════════════ -->
+  <rect x="129" y="35" width="18" height="16" rx="2.5" fill="#141414"/>
+  <rect x="130" y="36" width="16" height="14" rx="2" fill="url(#gHL)" filter="url(#fHLGlow)"/>
+  <ellipse cx="138" cy="43" rx="5" ry="4.5" fill="none" stroke="#B89000" stroke-width="0.8" opacity="0.7"/>
+  <ellipse cx="138" cy="43" rx="3" ry="2.8" fill="#CC9900" opacity="0.5"/>
+  <rect x="129" y="33" width="18" height="2.5" rx="1.2" fill="url(#gDRL)"/>
+  <rect x="129" y="51.5" width="18" height="5" rx="1.5" fill="#1A1A1A"/>
+  <rect x="130" y="52"   width="16" height="4" rx="1"   fill="#FF8800" opacity="0.92"/>
+  <rect x="131" y="52.5" width="14" height="3" rx="0.8" fill="#FFAA00" opacity="0.6"/>
+
+  <!-- ══════════════════════════════════════════
+       LEFT SIDE MIRROR
+  ══════════════════════════════════════════ -->
+  <!-- Mirror arm -->
+  <rect x="5" y="40" width="9" height="2" rx="1" fill="#1A1A1A"/>
+  <!-- Mirror housing -->
+  <rect x="2" y="36" width="10" height="8" rx="2" fill="#B01010"/>
+  <!-- Mirror glass -->
+  <rect x="3" y="37" width="8" height="6" rx="1.5" fill="url(#gSideGlass)" opacity="0.8"/>
+  <!-- Mirror glass glare -->
+  <path d="M3.5,37.5 L7,37.5 L3.5,41 Z" fill="white" opacity="0.2"/>
+
+  <!-- ══════════════════════════════════════════
+       FRONT LEFT WHEEL
+  ══════════════════════════════════════════ -->
+  <!-- Wheel arch shadow -->
+  <path d="M18,108 Q18,122 34,122 Q50,122 50,108 Z" fill="#0A0A0A"/>
+  <!-- Tyre -->
+  <circle cx="34" cy="110" r="12" fill="url(#gTyre)"/>
+  <!-- Tyre sidewall ring -->
+  <circle cx="34" cy="110" r="12" fill="none" stroke="#2E2E2E" stroke-width="1"/>
+  <!-- Tyre inner ring -->
+  <circle cx="34" cy="110" r="10" fill="none" stroke="#1A1A1A" stroke-width="0.5"/>
+  <!-- Rim -->
+  <circle cx="34" cy="110" r="7.5" fill="url(#gRim)"/>
+  <!-- Rim spokes (5-spoke alloy) -->
+  <line x1="34" y1="102.5" x2="34"   y2="110"   stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="34" y1="110"   x2="41.1" y2="105.8" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="34" y1="110"   x2="38.5" y2="117.2" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="34" y1="110"   x2="29.5" y2="117.2" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="34" y1="110"   x2="26.9" y2="105.8" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Spoke shadow side -->
+  <line x1="34" y1="102.5" x2="34"   y2="110"   stroke="#505050" stroke-width="0.6" stroke-linecap="round"/>
+  <!-- Hub cap -->
+  <circle cx="34" cy="110" r="3.2" fill="#CC1111"/>
+  <circle cx="34" cy="110" r="1.5" fill="#E8E8E8"/>
+  <circle cx="34" cy="110" r="0.6" fill="#CC1111"/>
+
+  <!-- ══════════════════════════════════════════
+       FRONT RIGHT WHEEL
+  ══════════════════════════════════════════ -->
+  <path d="M116,108 Q116,122 132,122 Q148,122 148,108 Z" fill="#0A0A0A"/>
+  <circle cx="132" cy="110" r="12" fill="url(#gTyre)"/>
+  <circle cx="132" cy="110" r="12" fill="none" stroke="#2E2E2E" stroke-width="1"/>
+  <circle cx="132" cy="110" r="10" fill="none" stroke="#1A1A1A" stroke-width="0.5"/>
+  <circle cx="132" cy="110" r="7.5" fill="url(#gRim)"/>
+  <line x1="132" y1="102.5" x2="132"  y2="110"   stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="132" y1="110"   x2="139.1" y2="105.8" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="132" y1="110"   x2="136.5" y2="117.2" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="132" y1="110"   x2="127.5" y2="117.2" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="132" y1="110"   x2="124.9" y2="105.8" stroke="#787878" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="132" y1="102.5" x2="132"   y2="110"   stroke="#505050" stroke-width="0.6" stroke-linecap="round"/>
+  <circle cx="132" cy="110" r="3.2" fill="#CC1111"/>
+  <circle cx="132" cy="110" r="1.5" fill="#E8E8E8"/>
+  <circle cx="132" cy="110" r="0.6" fill="#CC1111"/>
+
+  <!-- ══════════════════════════════════════════
+       SIDE REAR WHEEL (partial, perspective)
+  ══════════════════════════════════════════ -->
+  <path d="M172,108 Q172,122 184,122 L192,122 L192,108 Z" fill="#0A0A0A"/>
+  <circle cx="182" cy="110" r="10" fill="url(#gTyre)"/>
+  <circle cx="182" cy="110" r="10" fill="none" stroke="#2E2E2E" stroke-width="0.8"/>
+  <circle cx="182" cy="110" r="6.5" fill="url(#gRim)"/>
+  <line x1="182" y1="103.5" x2="182" y2="110"   stroke="#787878" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="182" y1="110"   x2="188.2" y2="106.4" stroke="#787878" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="182" y1="110"   x2="185.8" y2="116.2" stroke="#787878" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="182" y1="110"   x2="178.2" y2="116.2" stroke="#787878" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="182" y1="110"   x2="175.8" y2="106.4" stroke="#787878" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="182" cy="110" r="2.8" fill="#CC1111"/>
+  <circle cx="182" cy="110" r="1.2" fill="#E8E8E8"/>
+
+  <!-- ══════════════════════════════════════════
+       DOOR OUTLINE (front left — passenger door)
+  ══════════════════════════════════════════ -->
+  <!-- Door frame -->
+  <rect x="56" y="35" width="36" height="40" rx="1" fill="none" stroke="#8A0808" stroke-width="0.8" opacity="0.6"/>
+  <!-- Door centre line (double door) -->
+  <line x1="74" y1="35" x2="74" y2="75" stroke="#8A0808" stroke-width="0.7" opacity="0.5"/>
+  <!-- Door handle -->
+  <rect x="68" y="56" width="8" height="1.5" rx="0.75" fill="#888" opacity="0.8"/>
+
+  <!-- ══════════════════════════════════════════
+       BODY ACCENT LINES
+  ══════════════════════════════════════════ -->
+  <!-- Upper accent line (below destination board) -->
+  <rect x="12" y="33" width="136" height="1" fill="#8A0808" opacity="0.5"/>
+  <!-- Lower accent line (above grille) -->
+  <rect x="12" y="77" width="136" height="0.8" fill="#6A0606" opacity="0.4"/>
+
+</svg>

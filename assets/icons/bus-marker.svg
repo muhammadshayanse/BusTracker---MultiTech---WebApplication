@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Solid red circle -->
+  <circle cx="256" cy="256" r="256" fill="#E53935"/>
+
+  <!-- White bus pictogram (front-facing glyph, ~60% of circle) -->
+  <!-- Bus body -->
+  <rect x="148" y="168" width="216" height="196" rx="24" fill="white"/>
+
+  <!-- Roof bump -->
+  <rect x="172" y="144" width="168" height="40" rx="16" fill="white"/>
+
+  <!-- Window strip (cutout via red rectangle) -->
+  <rect x="168" y="188" width="176" height="64" rx="10" fill="#E53935"/>
+
+  <!-- Window divider (center post) -->
+  <rect x="248" y="188" width="16" height="64" fill="white"/>
+
+  <!-- Door cutout (right side) -->
+  <rect x="282" y="272" width="62" height="92" rx="8" fill="#E53935"/>
+
+  <!-- Wheels -->
+  <circle cx="196" cy="388" r="34" fill="white"/>
+  <circle cx="316" cy="388" r="34" fill="white"/>
+
+  <!-- Wheel inner (red hole to look like a wheel) -->
+  <circle cx="196" cy="388" r="16" fill="#E53935"/>
+  <circle cx="316" cy="388" r="16" fill="#E53935"/>
+</svg>

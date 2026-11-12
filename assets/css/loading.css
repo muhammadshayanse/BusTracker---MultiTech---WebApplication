@@ -1,0 +1,380 @@
+/* ================================================================
+   RBT — LOADING SCREEN  v5
+   White · #E53935 · #FFCDD2 · Flat · Minimal · Bus on bar
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap');
+
+/* ── Scroll lock ── */
+body.rbt-loading { overflow: hidden !important; }
+
+/* ── Reset ── */
+#rbt-splash *, #rbt-splash *::before, #rbt-splash *::after {
+    box-sizing: border-box; margin: 0; padding: 0;
+}
+
+/* ================================================================
+   SPLASH CONTAINER
+   ================================================================ */
+#rbt-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', -apple-system, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background: #ffffff;
+    overflow: hidden;
+    animation: splashIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.48s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#rbt-splash.rbt-hide {
+    opacity: 0;
+    transform: scale(1.006);
+    pointer-events: none;
+}
+@keyframes splashIn {
+    from { opacity: 0; transform: scale(0.988); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ================================================================
+   BACKGROUND — soft center radial glow only
+   ================================================================ */
+#rbt-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 55% 50% at 50% 40%,
+            rgba(229, 57, 53, 0.06) 0%,
+            rgba(229, 57, 53, 0.02) 45%,
+            transparent 68%),
+        #ffffff;
+    pointer-events: none;
+}
+
+/* ================================================================
+   FLOATING BACKGROUND DOTS
+   ================================================================ */
+.rbt-fdot {
+    position: absolute;
+    border-radius: 50%;
+    background: #E53935;
+    opacity: 0;
+    animation: fdotFloat ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Stagger each dot with nth-child delays */
+.rbt-fdot:nth-child(2)  { animation-duration: 5.2s; animation-delay: 0s;    }
+.rbt-fdot:nth-child(3)  { animation-duration: 7.1s; animation-delay: -1.4s; }
+.rbt-fdot:nth-child(4)  { animation-duration: 6.3s; animation-delay: -2.8s; }
+.rbt-fdot:nth-child(5)  { animation-duration: 8.0s; animation-delay: -0.7s; }
+.rbt-fdot:nth-child(6)  { animation-duration: 5.8s; animation-delay: -3.2s; }
+.rbt-fdot:nth-child(7)  { animation-duration: 6.9s; animation-delay: -1.9s; }
+.rbt-fdot:nth-child(8)  { animation-duration: 7.4s; animation-delay: -4.1s; }
+.rbt-fdot:nth-child(9)  { animation-duration: 5.5s; animation-delay: -2.3s; }
+
+@keyframes fdotFloat {
+    0%   { opacity: 0;    transform: translateY(0)   scale(0.7); }
+    15%  { opacity: 0.18; }
+    50%  { opacity: 0.12; transform: translateY(-14px) scale(1); }
+    85%  { opacity: 0.18; }
+    100% { opacity: 0;    transform: translateY(0)   scale(0.7); }
+}
+
+/* ================================================================
+   FLOATING OUTLINE CIRCLES
+   ================================================================ */
+.rbt-fcircle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(229, 57, 53, 0.14);
+    pointer-events: none;
+    animation: fcircleBreath ease-in-out infinite;
+    animation-duration: 5s;
+}
+
+@keyframes fcircleBreath {
+    0%, 100% { transform: scale(1);    opacity: 0.4; }
+    50%       { transform: scale(1.08); opacity: 0.8; }
+}
+
+/* ================================================================
+   CENTER — LOGO
+   ================================================================ */
+#rbt-center {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    margin-bottom: 40px;
+}
+
+/* Soft radial glow behind logo */
+#rbt-logo-glow {
+    position: absolute;
+    width: 320px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse,
+        rgba(229, 57, 53, 0.10) 0%,
+        rgba(229, 57, 53, 0.03) 50%,
+        transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: glowPulse 3s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes glowPulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1);    opacity: 0.6; }
+    50%       { transform: translate(-50%, -50%) scale(1.18); opacity: 1;   }
+}
+
+/* Logo wrapper — fade + scale entry */
+#rbt-logo-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: logoEntry 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+@keyframes logoEntry {
+    from { opacity: 0; transform: scale(0.80) translateY(8px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* RBT wordmark */
+#rbt-logo-rbt {
+    font-size: clamp(4rem, 10vw, 6rem);
+    font-weight: 900;
+    font-style: italic;
+    color: #E53935;
+    letter-spacing: 12px;
+    text-indent: 12px;
+    line-height: 1;
+    text-shadow:
+        0 2px 20px rgba(229, 57, 53, 0.22),
+        0 4px 40px rgba(229, 57, 53, 0.10);
+}
+
+/* Subtitle */
+#rbt-logo-sub {
+    font-size: clamp(0.55rem, 1.5vw, 0.70rem);
+    font-weight: 700;
+    color: #BDBDBD;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-indent: 4px;
+    white-space: nowrap;
+}
+
+/* ================================================================
+   STATUS SECTION
+   ================================================================ */
+#rbt-status-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    z-index: 10;
+    position: relative;
+    animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* "Loading" text */
+#rbt-loading-text {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #9E9E9E;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* ── Three bouncing dots ── */
+#rbt-dot-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: -6px;
+}
+
+.rbt-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #E53935;
+    animation: dotBounce 1.2s ease-in-out infinite;
+    box-shadow: 0 2px 8px rgba(229, 57, 53, 0.35);
+}
+.rbt-dot:nth-child(1) { animation-delay: 0s;    }
+.rbt-dot:nth-child(2) { animation-delay: 0.18s; }
+.rbt-dot:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes dotBounce {
+    0%, 60%, 100% { transform: translateY(0)    scale(1);    opacity: 0.5; }
+    30%            { transform: translateY(-8px) scale(1.15); opacity: 1;   }
+}
+
+/* ================================================================
+   PROGRESS BAR WRAPPER (bus rides on top)
+   ================================================================ */
+#rbt-bar-wrap {
+    position: relative;
+    width: clamp(240px, 30vw, 340px);
+    /* Extra top space for the bus to sit above the bar */
+    padding-top: 36px;
+}
+
+/* ── Bus icon ── */
+#rbt-bus {
+    position: absolute;
+    top: 0;
+    /* JS sets left: calc(X% - 24px) so bus center tracks fill */
+    left: -24px;
+    width: 48px;
+    height: 28px;
+    transition: left 0.08s linear;
+    filter: drop-shadow(0 3px 6px rgba(229, 57, 53, 0.30))
+            drop-shadow(0 1px 3px rgba(0, 0, 0, 0.12));
+    z-index: 2;
+}
+
+/* Motion blur trail behind bus */
+#rbt-bus-blur {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(229, 57, 53, 0.08) 40%,
+        rgba(229, 57, 53, 0.18) 100%);
+    pointer-events: none;
+}
+
+#rbt-bus-svg {
+    display: block;
+    width: 48px;
+    height: 28px;
+}
+
+/* ── Progress track ── */
+#rbt-bar-track {
+    width: 100%;
+    height: 6px;
+    background: #FFCDD2;
+    border-radius: 99px;
+    position: relative;
+    overflow: visible;
+    box-shadow: inset 0 1px 2px rgba(229, 57, 53, 0.08);
+}
+
+/* ── Red gradient fill ── */
+#rbt-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg,
+        #B71C1C  0%,
+        #E53935 50%,
+        #EF9A9A 100%);
+    box-shadow:
+        0 0  6px rgba(229, 57, 53, 0.55),
+        0 0 14px rgba(229, 57, 53, 0.22);
+    position: relative;
+    transition: width 0.06s linear;
+}
+/* Glossy sheen */
+#rbt-bar-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.45) 0%,
+        transparent 55%);
+}
+
+/* ── Percentage ── */
+#rbt-percent {
+    font-size: 0.62rem;
+    font-weight: 700;
+    color: #E53935;
+    letter-spacing: 0.5px;
+    opacity: 0.80;
+    min-width: 36px;
+    text-align: center;
+    margin-top: -2px;
+}
+
+/* ── Version tag ── */
+#rbt-version {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    font-size: 0.50rem;
+    font-weight: 500;
+    color: #E0E0E0;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ================================================================
+   DARK THEME OVERRIDES
+   ================================================================ */
+body.dark-theme #rbt-splash       { background: #0D0D0D; }
+body.dark-theme #rbt-bg-gradient  {
+    background:
+        radial-gradient(ellipse 55% 50% at 50% 40%,
+            rgba(229, 57, 53, 0.09) 0%,
+            transparent 68%),
+        #0D0D0D;
+}
+body.dark-theme #rbt-logo-rbt     { color: #EF5350; }
+body.dark-theme #rbt-logo-sub     { color: #424242; }
+body.dark-theme #rbt-loading-text { color: #616161; }
+body.dark-theme #rbt-bar-track    { background: #2D1A1A; }
+body.dark-theme .rbt-fcircle      { border-color: rgba(229, 57, 53, 0.20); }
+body.dark-theme #rbt-version      { color: #212121; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+    #rbt-logo-rbt  { font-size: clamp(3.2rem, 12vw, 4.5rem); }
+    #rbt-bar-wrap  { width: calc(100vw - 80px); }
+    #rbt-version   { display: none; }
+    .rbt-fcircle   { display: none; }
+}
+@media (max-width: 480px) {
+    #rbt-logo-rbt  { font-size: clamp(2.8rem, 14vw, 3.8rem); }
+    #rbt-bar-wrap  { width: calc(100vw - 52px); }
+    #rbt-center    { margin-bottom: 28px; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+    #rbt-logo-wrap, .rbt-fdot, .rbt-fcircle,
+    #rbt-logo-glow, .rbt-dot, #rbt-status-wrap { animation: none; }
+    #rbt-logo-wrap  { opacity: 1; transform: none; }
+    #rbt-status-wrap { opacity: 1; transform: none; }
+    .rbt-dot        { opacity: 0.7; }
+}

@@ -1,0 +1,3 @@
+bus-top.png 256x128 3042B
+opaque=21801 red=10121
+centre(128,64): R=225 G=45 B=41 A=255

@@ -1,0 +1,4 @@
+size=698
+sig=89504e470d0a1a0a
+w=128 h=64
+colourtype=6

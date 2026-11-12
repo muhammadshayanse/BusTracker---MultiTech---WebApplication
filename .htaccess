@@ -1,0 +1,12 @@
+Options -Indexes
+
+# Keep configuration, database dumps, logs, captured cookies, and debug output
+# out of the web server's document root.
+<FilesMatch "(^\.|\.(sql|log|txt)$|cookies\.txt$)">
+    Require all denied
+</FilesMatch>
+
+# These scripts are local maintenance/debug tools and must only run from CLI.
+<FilesMatch "^(test|debug_login|fix_admin|fix_krb031|setup_live_tracking|run_migration|cleanup_expired_seat_locks|generate_bus_png|generate_marker|dbg_[^/]+|png_(check|deep)|verify_(bus|png))\.php$">
+    Require all denied
+</FilesMatch>

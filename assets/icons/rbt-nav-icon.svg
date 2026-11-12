@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 30" width="48" height="30" fill="none">
+  <!-- Bus body -->
+  <rect x="2" y="8" width="44" height="16" rx="3.5" fill="#EF4444"/>
+  <!-- Roof -->
+  <rect x="5" y="4" width="36" height="7" rx="2.5" fill="#CC2222"/>
+  <!-- Roof highlight -->
+  <rect x="7" y="5" width="30" height="2.5" rx="1.5" fill="#FF6B6B" opacity="0.5"/>
+
+  <!-- Windows -->
+  <rect x="6" y="10" width="8" height="6" rx="1.5" fill="#1a1a2e" opacity="0.85"/>
+  <rect x="17" y="10" width="8" height="6" rx="1.5" fill="#1a1a2e" opacity="0.85"/>
+  <rect x="28" y="10" width="8" height="6" rx="1.5" fill="#1a1a2e" opacity="0.85"/>
+  <!-- Window shine -->
+  <rect x="6.5" y="10.5" width="2.5" height="2" rx="0.5" fill="white" opacity="0.3"/>
+  <rect x="17.5" y="10.5" width="2.5" height="2" rx="0.5" fill="white" opacity="0.3"/>
+  <rect x="28.5" y="10.5" width="2.5" height="2" rx="0.5" fill="white" opacity="0.3"/>
+
+  <!-- Door -->
+  <rect x="38" y="11" width="7" height="10" rx="1.5" fill="#CC2222"/>
+  <line x1="41.5" y1="11" x2="41.5" y2="21" stroke="#EF4444" stroke-width="0.8"/>
+
+  <!-- Front -->
+  <rect x="2" y="8" width="4" height="16" rx="3.5" fill="#CC2222"/>
+  <!-- Headlight -->
+  <rect x="2.5" y="12" width="3" height="2.5" rx="1" fill="#FFF9C4" opacity="0.9"/>
+
+  <!-- Floor line -->
+  <rect x="2" y="22" width="44" height="2" rx="1" fill="#991111"/>
+
+  <!-- Wheels -->
+  <circle cx="11" cy="26" r="4" fill="#1a1a1a"/>
+  <circle cx="11" cy="26" r="2.2" fill="#333"/>
+  <circle cx="11" cy="26" r="0.9" fill="#EF4444"/>
+
+  <circle cx="36" cy="26" r="4" fill="#1a1a1a"/>
+  <circle cx="36" cy="26" r="2.2" fill="#333"/>
+  <circle cx="36" cy="26" r="0.9" fill="#EF4444"/>
+</svg>
