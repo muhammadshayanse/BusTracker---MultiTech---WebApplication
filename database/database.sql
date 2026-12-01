@@ -1,16 +1,14 @@
 -- ============================================================
--- KarachiRedBus - Complete Merged Database Schema (FULL, single file)
+-- KarachiRedBus - Complete Database Schema (FULL, single file)
 -- Includes: base schema + driver live-tracking migration +
 -- dynamic GPS migration + KRB-031 + NEW ROUTE R-11 (Saima Tower -> Tower Kharadar)
 -- Import this ONE file in phpMyAdmin (SQL tab / Import) - no other
--- patch files are needed.
+-- patch files are needed. Select/create bus_tracker before import.
 -- ============================================================
 
 SET FOREIGN_KEY_CHECKS = 0;
 
--- TRUE FRESH START: completely remove any old copy of this database first
-DROP DATABASE IF EXISTS bus_tracker;
-CREATE DATABASE bus_tracker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+-- Keep this dump importable from phpMyAdmin after selecting bus_tracker.
 USE bus_tracker;
 
 DROP TABLE IF EXISTS driver_tracking_tokens;
@@ -166,6 +164,8 @@ CREATE TABLE bus_alerts (
 CREATE TABLE buses (
     id INT AUTO_INCREMENT PRIMARY KEY,
     bus_number VARCHAR(20) UNIQUE NOT NULL,
+    bus_name VARCHAR(100) NOT NULL DEFAULT '',
+    bus_type ENUM('AC','Non-AC') NOT NULL DEFAULT 'Non-AC',
     model VARCHAR(100) NOT NULL,
     capacity INT NOT NULL DEFAULT 40,
     route_id INT DEFAULT NULL,
@@ -191,6 +191,7 @@ CREATE TABLE bookings (
     seat_number VARCHAR(10) NOT NULL,
     journey_date DATE NOT NULL,
     departure_time TIME NOT NULL,
+    arrival_time TIME DEFAULT NULL,
     passenger_name VARCHAR(100) NOT NULL,
     passenger_phone VARCHAR(20) NOT NULL,
     passenger_cnic VARCHAR(20) DEFAULT NULL,
@@ -199,6 +200,8 @@ CREATE TABLE bookings (
     status ENUM('pending','confirmed','cancelled','completed') DEFAULT 'pending',
     qr_code VARCHAR(255) DEFAULT NULL,
     booked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    booking_time DATETIME DEFAULT NULL,
+    timezone_name VARCHAR(64) NOT NULL DEFAULT 'Asia/Karachi',
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (route_id) REFERENCES routes(id),
     FOREIGN KEY (bus_id) REFERENCES buses(id) ON DELETE SET NULL
@@ -233,11 +236,14 @@ CREATE TABLE gps_tracking (
 CREATE TABLE notifications (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT DEFAULT NULL,
+    sender_id INT DEFAULT NULL,
     admin_id INT DEFAULT NULL,
+    recipient_type VARCHAR(50) DEFAULT 'user',
     sender_type VARCHAR(50) DEFAULT NULL,
     ticket_no VARCHAR(50) DEFAULT NULL,
     title VARCHAR(200) NOT NULL,
     message TEXT NOT NULL,
+    link VARCHAR(255) DEFAULT NULL,
     reply TEXT DEFAULT NULL,
     type ENUM('info','success','warning','danger') DEFAULT 'info',
     notif_type ENUM('booking_confirmed','booking_cancelled','bus_delayed',
@@ -246,8 +252,8 @@ CREATE TABLE notifications (
     status ENUM('unread','read','replied') NOT NULL DEFAULT 'unread',
     is_read TINYINT(1) DEFAULT 0,
     read_at TIMESTAMP NULL DEFAULT NULL,
-    replied_at TIMESTAMP NULL DEFAULT NULL,
     sent_at TIMESTAMP NULL DEFAULT NULL,
+    replied_at TIMESTAMP NULL DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (admin_id) REFERENCES admins(id) ON DELETE SET NULL
@@ -575,6 +581,8 @@ CREATE TABLE driver_locations (
     FOREIGN KEY (bus_id)    REFERENCES buses(id)   ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- Driver tracking token schema is shared with setup_live_tracking.php.
+
 CREATE TABLE driver_assignments (
     id          INT AUTO_INCREMENT PRIMARY KEY,
     driver_id   INT NOT NULL,
@@ -698,46 +706,38 @@ INSERT INTO drivers (driver_id, name, phone, cnic, license_no, license_expiry, e
 ('DRV-031', 'Khalid Mehmood', '0300-3100031', '42131-3100031-1', 'LIC-KHI-031', '2027-12-31', 5, 'active');
 
 -- Buses (30 original + 1 new: KRB-031 on route R-11 with driver DRV-031)
-INSERT INTO buses (bus_number, model, capacity, route_id, driver_id, ac, wifi, status) VALUES
-('KRB-001', 'Hino Blue Ribbon', 45, 1, 1, 1, 0, 'active'),
-('KRB-002', 'Yutong ZK6122', 42, 2, 2, 1, 0, 'on_route'),
-('KRB-003', 'King Long XMQ6127', 45, 3, 3, 0, 0, 'active'),
-('KRB-004', 'Daewoo BH120', 48, 4, 4, 1, 1, 'on_route'),
-('KRB-005', 'Hino AK1J', 44, 5, 5, 1, 0, 'active'),
-('KRB-006', 'Mercedes-Benz O500', 40, 6, 6, 0, 0, 'on_route'),
-('KRB-007', 'Isuzu Journey Q', 42, 7, 7, 1, 0, 'active'),
-('KRB-008', 'Higer KLQ6129', 50, 8, 8, 1, 1, 'on_route'),
-('KRB-009', 'Hino Blue Ribbon', 45, 9, 9, 0, 0, 'active'),
-('KRB-010', 'Yutong ZK6122', 44, 10, NULL, 1, 0, 'maintenance'),
-('KRB-011', 'King Long XMQ6127', 44, 1, 11, 1, 0, 'active'),
-('KRB-012', 'Daewoo BH120', 42, 2, 12, 0, 1, 'on_route'),
-('KRB-013', 'Hino AK1J', 42, 3, 13, 1, 0, 'active'),
-('KRB-014', 'Mercedes-Benz O500', 44, 4, 14, 1, 0, 'on_route'),
-('KRB-015', 'Isuzu Journey Q', 40, 5, 15, 0, 0, 'active'),
-('KRB-016', 'Higer KLQ6129', 40, 6, 16, 1, 1, 'on_route'),
-('KRB-017', 'Hino Blue Ribbon', 45, 7, 17, 1, 0, 'active'),
-('KRB-018', 'Yutong ZK6122', 40, 8, 18, 0, 0, 'on_route'),
-('KRB-019', 'King Long XMQ6127', 44, 9, 19, 1, 0, 'active'),
-('KRB-020', 'Daewoo BH120', 44, 10, NULL, 1, 1, 'maintenance'),
-('KRB-021', 'Hino AK1J', 48, 1, 21, 0, 0, 'active'),
-('KRB-022', 'Mercedes-Benz O500', 44, 2, 22, 1, 0, 'on_route'),
-('KRB-023', 'Isuzu Journey Q', 40, 3, 23, 1, 0, 'active'),
-('KRB-024', 'Higer KLQ6129', 50, 4, 24, 0, 1, 'on_route'),
-('KRB-025', 'Hino Blue Ribbon', 45, 5, 25, 1, 0, 'active'),
-('KRB-026', 'Yutong ZK6122', 48, 6, 26, 1, 0, 'on_route'),
-('KRB-027', 'King Long XMQ6127', 40, 7, 27, 0, 0, 'active'),
-('KRB-028', 'Daewoo BH120', 45, 8, 28, 1, 1, 'on_route'),
-('KRB-029', 'Hino AK1J', 40, 9, 29, 1, 0, 'active'),
-('KRB-030', 'Mercedes-Benz O500', 48, 10, NULL, 0, 0, 'maintenance'),
-('KRB-031', 'Hino Blue Ribbon', 45, 11, 31, 1, 0, 'active');
-
--- Employees
-INSERT INTO employees (emp_id, name, email, phone, cnic, designation, department, salary, join_date, status) VALUES
-('EMP-001', 'Rashid Mehmood', 'rashid@karachiredbus.com', '0311-1111111', '42201-1111111-1', 'Operations Manager', 'Operations', 85000.00, '2020-01-15', 'active'),
-('EMP-002', 'Fatima Zahra', 'fatima@karachiredbus.com', '0312-2222222', '42201-2222222-2', 'Ticket Agent', 'Sales', 45000.00, '2021-03-01', 'active'),
-('EMP-003', 'Bilal Hussain', 'bilal@karachiredbus.com', '0313-3333333', '42201-3333333-3', 'Mechanic', 'Maintenance', 55000.00, '2019-07-20', 'active'),
-('EMP-004', 'Ayesha Siddiqua', 'ayesha@karachiredbus.com', '0314-4444444', '42201-4444444-4', 'Customer Support Lead', 'Support', 50000.00, '2022-02-10', 'active'),
-('EMP-005', 'Hassan Raza', 'hassan@karachiredbus.com', '0315-5555555', '42201-5555555-5', 'Fleet Supervisor', 'Operations', 60000.00, '2021-11-05', 'active');
+INSERT INTO buses (bus_number, bus_name, bus_type, model, capacity, route_id, driver_id, ac, wifi, status) VALUES
+('KRB-001','Bus KRB-001','AC','Hino Blue Ribbon',45,1,1,1,0,'active'),
+('KRB-002','Bus KRB-002','AC','Yutong ZK6122',42,2,2,1,0,'on_route'),
+('KRB-003','Bus KRB-003','AC','King Long XMQ6127',45,3,3,1,0,'active'),
+('KRB-004','Bus KRB-004','AC','Daewoo BH120',48,4,4,1,1,'on_route'),
+('KRB-005','Bus KRB-005','AC','Hino AK1J',44,5,5,1,0,'active'),
+('KRB-006','Bus KRB-006','Non-AC','Mercedes-Benz O500',40,6,6,0,0,'on_route'),
+('KRB-007','Bus KRB-007','AC','Isuzu Journey Q',42,7,7,1,0,'active'),
+('KRB-008','Bus KRB-008','AC','Higer KLQ6129',50,8,8,1,1,'on_route'),
+('KRB-009','Bus KRB-009','Non-AC','Hino Blue Ribbon',45,9,9,0,0,'active'),
+('KRB-010','Bus KRB-010','AC','Yutong ZK6122',44,10,NULL,1,0,'maintenance'),
+('KRB-011','Bus KRB-011','AC','King Long XMQ6127',44,1,11,1,0,'active'),
+('KRB-012','Bus KRB-012','Non-AC','Daewoo BH120',42,2,12,0,1,'on_route'),
+('KRB-013','Bus KRB-013','AC','Hino AK1J',42,3,13,1,0,'active'),
+('KRB-014','Bus KRB-014','AC','Mercedes-Benz O500',44,4,14,1,0,'on_route'),
+('KRB-015','Bus KRB-015','Non-AC','Isuzu Journey Q',40,5,15,0,0,'active'),
+('KRB-016','Bus KRB-016','AC','Higer KLQ6129',40,6,16,1,1,'on_route'),
+('KRB-017','Bus KRB-017','AC','Hino Blue Ribbon',45,7,17,1,0,'active'),
+('KRB-018','Bus KRB-018','Non-AC','Yutong ZK6122',40,8,18,0,0,'on_route'),
+('KRB-019','Bus KRB-019','AC','King Long XMQ6127',44,9,19,1,0,'active'),
+('KRB-020','Bus KRB-020','AC','Daewoo BH120',44,10,NULL,1,1,'maintenance'),
+('KRB-021','Bus KRB-021','Non-AC','Hino Blue Ribbon',48,1,21,0,0,'active'),
+('KRB-022','Bus KRB-022','AC','Mercedes-Benz O500',44,2,22,1,0,'on_route'),
+('KRB-023','Bus KRB-023','AC','Isuzu Journey Q',40,3,23,1,0,'active'),
+('KRB-024','Bus KRB-024','Non-AC','Higer KLQ6129',50,4,24,0,1,'on_route'),
+('KRB-025','Bus KRB-025','AC','Hino Blue Ribbon',40,5,25,1,0,'active'),
+('KRB-026','Bus KRB-026','AC','Yutong ZK6122',48,6,26,1,0,'on_route'),
+('KRB-027','Bus KRB-027','Non-AC','King Long XMQ6127',40,7,27,0,0,'active'),
+('KRB-028','Bus KRB-028','AC','Daewoo BH120',45,8,28,1,1,'on_route'),
+('KRB-029','Bus KRB-029','AC','Hino AK1J',40,9,29,1,0,'active'),
+('KRB-030','Bus KRB-030','Non-AC','Mercedes-Benz O500',48,10,NULL,0,0,'maintenance'),
+('KRB-031','Bus KRB-031','AC','Hino Blue Ribbon',45,11,31,1,0,'active');
 
 -- Users
 INSERT INTO users (name, email, phone, password, status, email_verified) VALUES
@@ -811,45 +811,37 @@ INSERT INTO gps_tracking (bus_id, latitude, longitude, speed, heading, status) V
 
 -- GPS Devices (one per bus, incl. bus 31)
 INSERT INTO gps_devices (device_id, device_name, bus_id, sim_number, firmware_version, battery_level, signal_strength, status, last_ping, installed_date) VALUES
-('GPS-KRB-001', 'Tracker Unit 1', 1, '0300-1000001', 'v2.3.8', 83, 93, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-002', 'Tracker Unit 2', 2, '0300-1000002', 'v2.2.0', 83, 67, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-003', 'Tracker Unit 3', 3, '0300-1000003', 'v2.4.1', 70, 74, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-004', 'Tracker Unit 4', 4, '0300-1000004', 'v2.3.8', 59, 81, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-005', 'Tracker Unit 5', 5, '0300-1000005', 'v2.2.0', 56, 97, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-006', 'Tracker Unit 6', 6, '0300-1000006', 'v2.4.1', 90, 74, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-007', 'Tracker Unit 7', 7, '0300-1000007', 'v2.3.8', 92, 74, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-008', 'Tracker Unit 8', 8, '0300-1000008', 'v2.2.0', 55, 64, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-009', 'Tracker Unit 9', 9, '0300-1000009', 'v2.4.1', 95, 63, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-010', 'Tracker Unit 10', 10, '0300-1000010', 'v2.3.8', 15, 30, 'faulty', DATE_SUB(NOW(), INTERVAL 2 DAY), '2024-01-15'),
-('GPS-KRB-011', 'Tracker Unit 11', 11, '0300-1000011', 'v2.2.0', 69, 64, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-012', 'Tracker Unit 12', 12, '0300-1000012', 'v2.4.1', 57, 81, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-013', 'Tracker Unit 13', 13, '0300-1000013', 'v2.3.8', 59, 92, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-014', 'Tracker Unit 14', 14, '0300-1000014', 'v2.2.0', 70, 77, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-015', 'Tracker Unit 15', 15, '0300-1000015', 'v2.4.1', 97, 91, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-016', 'Tracker Unit 16', 16, '0300-1000016', 'v2.3.8', 68, 94, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-017', 'Tracker Unit 17', 17, '0300-1000017', 'v2.2.0', 63, 96, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-018', 'Tracker Unit 18', 18, '0300-1000018', 'v2.4.1', 91, 90, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-019', 'Tracker Unit 19', 19, '0300-1000019', 'v2.3.8', 70, 90, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-020', 'Tracker Unit 20', 20, '0300-1000020', 'v2.2.0', 15, 30, 'faulty', DATE_SUB(NOW(), INTERVAL 2 DAY), '2024-01-15'),
-('GPS-KRB-021', 'Tracker Unit 21', 21, '0300-1000021', 'v2.4.1', 81, 72, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-022', 'Tracker Unit 22', 22, '0300-1000022', 'v2.3.8', 61, 66, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-023', 'Tracker Unit 23', 23, '0300-1000023', 'v2.2.0', 97, 87, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-024', 'Tracker Unit 24', 24, '0300-1000024', 'v2.4.1', 77, 87, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-025', 'Tracker Unit 25', 25, '0300-1000025', 'v2.3.8', 81, 89, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-026', 'Tracker Unit 26', 26, '0300-1000026', 'v2.2.0', 58, 66, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-027', 'Tracker Unit 27', 27, '0300-1000027', 'v2.4.1', 58, 85, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-028', 'Tracker Unit 28', 28, '0300-1000028', 'v2.3.8', 76, 66, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-029', 'Tracker Unit 29', 29, '0300-1000029', 'v2.2.0', 70, 72, 'active', NOW(), '2024-01-15'),
-('GPS-KRB-030', 'Tracker Unit 30', 30, '0300-1000030', 'v2.4.1', 15, 30, 'faulty', DATE_SUB(NOW(), INTERVAL 2 DAY), '2024-01-15'),
-('GPS-KRB-031', 'Tracker Unit 31', 31, '0300-1000031', 'v2.4.1', 88, 90, 'active', NOW(), CURDATE());
-
--- Sample Maintenance Records
-INSERT INTO maintenance (bus_id, type, description, cost, mechanic_name, scheduled_date, status) VALUES
-(10, 'routine',    'Oil change + filter replacement',    3500.00, 'Usman Mechanic',  CURDATE(),                           'scheduled'),
-(20, 'inspection', 'Annual safety inspection',            1500.00, 'Tariq Workshop',  DATE_ADD(CURDATE(), INTERVAL 3 DAY), 'scheduled'),
-(30, 'repair',     'Brake pad replacement',               8000.00, 'Usman Mechanic',  DATE_SUB(CURDATE(), INTERVAL 2 DAY), 'completed'),
-(5,  'routine',    'Tyre rotation + pressure check',      2000.00, 'Tariq Workshop',  DATE_SUB(CURDATE(), INTERVAL 5 DAY), 'completed'),
-(15, 'repair',     'Engine overhaul',                     45000.00, 'Expert Motors',  DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'in_progress');
+('GPS-KRB-001','Tracker Unit 1',1,'0300-1000001','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-002','Tracker Unit 2',2,'0300-1000002','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-003','Tracker Unit 3',3,'0300-1000003','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-004','Tracker Unit 4',4,'0300-1000004','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-005','Tracker Unit 5',5,'0300-1000005','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-006','Tracker Unit 6',6,'0300-1000006','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-007','Tracker Unit 7',7,'0300-1000007','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-008','Tracker Unit 8',8,'0300-1000008','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-009','Tracker Unit 9',9,'0300-1000009','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-010','Tracker Unit 10',10,'0300-1000010','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-011','Tracker Unit 11',11,'0300-1000011','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-012','Tracker Unit 12',12,'0300-1000012','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-013','Tracker Unit 13',13,'0300-1000013','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-014','Tracker Unit 14',14,'0300-1000014','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-015','Tracker Unit 15',15,'0300-1000015','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-016','Tracker Unit 16',16,'0300-1000016','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-017','Tracker Unit 17',17,'0300-1000017','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-018','Tracker Unit 18',18,'0300-1000018','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-019','Tracker Unit 19',19,'0300-1000019','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-020','Tracker Unit 20',20,'0300-1000020','v2.3.8',85,90,'faulty',DATE_SUB(NOW(), INTERVAL 2 DAY),'2024-01-15'),
+('GPS-KRB-021','Tracker Unit 21',21,'0300-1000021','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-022','Tracker Unit 22',22,'0300-1000022','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-023','Tracker Unit 23',23,'0300-1000023','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-024','Tracker Unit 24',24,'0300-1000024','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-025','Tracker Unit 25',25,'0300-1000025','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-026','Tracker Unit 26',26,'0300-1000026','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-027','Tracker Unit 27',27,'0300-1000027','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-028','Tracker Unit 28',28,'0300-1000028','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-029','Tracker Unit 29',29,'0300-1000029','v2.3.8',85,90,'active',NOW(),'2024-01-15'),
+('GPS-KRB-030','Tracker Unit 30',30,'0300-1000030','v2.3.8',85,90,'faulty',DATE_SUB(NOW(), INTERVAL 2 DAY),'2024-01-15'),
+('GPS-KRB-031','Tracker Unit 31',31,'0300-1000031','v2.3.8',85,90,'active',NOW(),'2024-01-15');
 
 -- Sample System Logs
 INSERT INTO system_logs (user_type, user_id, user_name, action, module, ip_address, level) VALUES

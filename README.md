@@ -8,7 +8,7 @@
 3. "New" click karein → Database name: `bus_tracker` → Create
 4. `database/database.sql` file import karein (Import tab → Choose File)
 
-> **Important:** `database/database.sql` is a fresh-install dump. It drops and recreates `bus_tracker`, so importing it again deletes the existing data in that database.
+> **Important:** `database/database.sql` imports the schema and demo data without dropping existing tables or the database. For a clean reinstall, empty `bus_tracker` manually in phpMyAdmin first.
 
 ### Step 2: Project Access
 - Website: http://localhost/BusTracker---MultiTech---WebApplication/
